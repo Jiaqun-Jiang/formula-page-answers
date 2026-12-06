@@ -25,7 +25,7 @@ example.html                    # 模板的独立副本，便于直接查看代�
 
 ## 安装
 
-- **Claude.ai**：从 Releases 下载 `formula-page-answers.skill`（或把 `formula-page-answers/` 文件夹打包成 zip），在 Claude 的 Skills 设置里上传。
+- **Claude.ai**：下载仓库根目录的 `formula-page-answers.skill`，在 Claude 的 Skills 设置里上传。
 - **Claude Code**：把 `formula-page-answers/` 复制到 `~/.claude/skills/`。
 
 ## 依赖与限制
