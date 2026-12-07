@@ -93,6 +93,26 @@
   .reads { font-size: 14.5px; color: #555; margin: -4px 0 16px; padding-left: 10px; border-left: 3px solid #d7dbe0; }
   .reads::before { content: "读作："; font-weight: 600; }
   body.hide-reads .reads, body.hide-reads .notation { display: none; }
+  .fig { margin: 16px auto; text-align: center; --fig-bg: #fff; }
+  .fig-box { position: relative; margin: 0 auto; }
+  .fig-box svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fig-grid { stroke: currentColor; stroke-opacity: .12; stroke-width: 1; }
+  .fig-tick { font-size: 11px; fill: currentColor; fill-opacity: .7; }
+  .fig-label { position: absolute; white-space: nowrap; font-size: 13px; line-height: 1.3; pointer-events: none; transform: translate(-50%, -50%); }
+  .fig-label .tex { pointer-events: auto; }
+  .fig-label.a-n { transform: translate(-50%, calc(-100% - 4px)); }
+  .fig-label.a-s { transform: translate(-50%, 4px); }
+  .fig-label.a-e { transform: translate(6px, -50%); }
+  .fig-label.a-w { transform: translate(calc(-100% - 6px), -50%); }
+  .fig-label.a-ne { transform: translate(5px, calc(-100% - 3px)); }
+  .fig-label.a-nw { transform: translate(calc(-100% - 5px), calc(-100% - 3px)); }
+  .fig-label.a-se { transform: translate(5px, 3px); }
+  .fig-label.a-sw { transform: translate(calc(-100% - 5px), 3px); }
+  .fig-label.a-xl { transform: translate(-100%, 8px); }
+  .fig-label.a-yl { transform: translate(8px, -50%); }
+  .fig figcaption { font-size: 13.5px; color: #666; margin-top: 6px; }
+  .fig-err { font-size: 13px; color: #a01e1e; }
+  .ans .fig { white-space: normal; }
   .ans a { color: #3b6cf6; word-break: break-all; }
   .webnote { font-size: 12px; color: #888; margin: 2px 0 6px; }
   .ask-newchat { font-size: 13px; color: #3b6cf6; text-decoration: none; }
@@ -125,7 +145,9 @@
     .prov[data-p="原文"] { color: #b9c6e6; background: rgba(120,140,190,.18); border-color: rgba(120,140,190,.5); }
     .prov[data-p="推断"] { color: #f3cf7c; background: rgba(220,160,40,.16); border-color: rgba(220,160,40,.5); }
     .prov[data-p="待定"] { color: #f3a3a3; background: rgba(220,70,70,.16); border-color: rgba(220,70,70,.5); }
-    .legend, .reads { color: #9aa0a6; }
+    .legend, .reads, .fig figcaption { color: #9aa0a6; }
+    .fig { --fig-bg: #1b1d21; }
+    .ask-panel .fig { --fig-bg: #202328; }
     .notation, .reads { border-color: #3a3d42; }
     .ask-model { border-color: #44484e; }
     .mnote { color: #8a9097; }
@@ -181,6 +203,36 @@ $$a_\alpha = m_\alpha - n_\alpha\, \epsilon_1, \qquad \sum_\alpha m_\alpha = n\,
   <li><span class="prov" data-p="原文">原文</span>$z=0$ 处 $B=0$，规范群在局部恢复，留下沿 $012$ 的余维二缺陷。</li>
   <li><span class="prov" data-p="推断">推断</span>$n$ 是零点的阶数，也就是缺陷的"荷"。</li>
 </ul>
+
+<script type="application/json" data-figure>
+{"width": 460, "height": 300, "xrange": [-3.2, 3.2], "yrange": [-2.4, 2.6],
+ "items": [
+  {"type": "polygon", "points": [[-3, -1.6], [2, -1.6], [3, 0.6], [-2, 0.6]], "color": "gray", "fill": "gray", "opacity": 0.08, "width": 1},
+  {"type": "ellipse", "center": [0, -0.5], "rx": 0.9, "ry": 0.35, "color": "blue", "dash": true, "width": 1.5},
+  {"type": "ellipse", "center": [0, -0.5], "rx": 1.8, "ry": 0.7, "color": "blue", "dash": true, "width": 1.5},
+  {"type": "line", "from": [0, -0.5], "to": [0, 2.3], "color": "red", "width": 3},
+  {"type": "point", "at": [0, -0.5], "style": "otimes", "color": "red", "size": 5},
+  {"type": "arrow", "from": [-2.6, -2.1], "to": [-1.4, -2.1], "width": 1.5},
+  {"type": "arrow", "from": [-2.6, -2.1], "to": [-2.1, -1.1], "width": 1.5},
+  {"type": "label", "at": [-1.3, -2.1], "text": "$x^3$", "anchor": "e"},
+  {"type": "label", "at": [-2.05, -1.05], "text": "$x^4$", "anchor": "n"},
+  {"type": "label", "at": [0.12, 2.0], "text": "缺陷沿 $x^{012}$", "anchor": "e", "color": "red"},
+  {"type": "label", "at": [0.25, -0.5], "text": "$z=0$：$B=0$", "anchor": "se", "color": "red"},
+  {"type": "label", "at": [1.9, -0.25], "text": "$|z|$ 相同处 $|\\langle B\\rangle|$ 相同", "anchor": "ne", "color": "blue"}
+ ],
+ "caption": "示意：横向平面 $(x^3,x^4)$ 里，$z=0$ 处的点沿 $x^{012}$ 延伸成余维二缺陷；虚线圈是 $|z|$ 为常数的位置。"}
+</script>
+
+<script type="application/json" data-figure>
+{"width": 460, "height": 280, "xrange": [0, 1.6], "yrange": [0, 2.2], "axes": true, "grid": true,
+ "xlabel": "$r=|z|$", "ylabel": "$|\\langle B\\rangle|/|c|$",
+ "items": [
+  {"type": "function", "expr": "x", "color": "blue", "label": "$n=1$"},
+  {"type": "function", "expr": "x^2", "color": "green", "label": "$n=2$", "labelAt": 1.45},
+  {"type": "function", "expr": "x^3", "color": "orange", "label": "$n=3$", "labelAt": 1.28}
+ ],
+ "caption": "$|\\langle B\\rangle| = |c|\\,r^n$：$n$ 越大，零点附近越平；而 $r$ 增大时它一直变大，这正是「物理图像」第一条待核对的原因。"}
+</script>
 
 <div class="note">
   这页是用你截图里的内容重新排版的：源码里写的是 <code>a_\alpha</code>，页面上显示的是真正的下标 $a_\alpha$。内容是我照截图转录的，如有出入以你的原文为准；符号表里 $a_\alpha, m_\alpha, n_\alpha, \epsilon_1$ 的含义是按上下文写的，请对照原文。<br>
@@ -242,6 +294,7 @@ $$a_\alpha = m_\alpha - n_\alpha\, \epsilon_1, \qquad \sum_\alpha m_\alpha = n\,
     var box = document.createElement('div');
     box.style.cssText = 'position:fixed;left:-99999px;top:0;width:720px;';
     box.appendChild(source);
+    box.querySelectorAll('figure.fig').forEach(function (f) { var t = document.createElement('pre'); t.textContent = '```figure\n' + (f.getAttribute('data-spec') || '{}') + '\n```'; f.parentNode.replaceChild(t, f); });
     box.querySelectorAll('.prov').forEach(function (s) { s.textContent = '【' + (s.getAttribute('data-p') || s.textContent) + '】'; });
     box.querySelectorAll('.reads').forEach(function (s) { s.insertBefore(document.createTextNode('读作：'), s.firstChild); });
     box.querySelectorAll('.tex[data-tex]').forEach(function (s) {
@@ -332,6 +385,215 @@ $$a_\alpha = m_\alpha - n_\alpha\, \epsilon_1, \qquad \sum_\alpha m_\alpha = n\,
       })();
     });
   }
+  // 7) 示意图和函数图：一份 JSON 描述（```figure … ``` 或 <script type="application/json" data-figure>）
+  //    由页面自己画成 SVG；不执行任何外来代码，也不把外来文字当 HTML。
+  var FIGN = 0, SVGNS = 'http://www.w3.org/2000/svg';
+  var COLORS = { blue: '#3b6cf6', red: '#d64545', green: '#2e9d5b', orange: '#e08a1e', purple: '#8a4fd6', gray: '#8a9097', black: 'currentColor', teal: '#1f9aa8', brown: '#9a6234' };
+  function color(c, dflt) {
+    if (typeof c !== 'string') return dflt;
+    if (COLORS[c]) return COLORS[c];
+    return /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(c) ? c : dflt;
+  }
+  function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
+  function pt(v) { return Array.isArray(v) && v.length === 2 && isFinite(v[0]) && isFinite(v[1]) ? [+v[0], +v[1]] : null; }
+
+  // 数学表达式 → 函数（自己写的解析器，只认数字、变量、+ - * / ^、括号和常见函数）
+  var FUNCS = { sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, exp: Math.exp, log: Math.log, ln: Math.log, log10: Math.log10,
+    sqrt: Math.sqrt, abs: Math.abs, floor: Math.floor, ceil: Math.ceil, sign: Math.sign,
+    sech: function (x) { return 1 / Math.cosh(x); }, coth: function (x) { return 1 / Math.tanh(x); }, cot: function (x) { return 1 / Math.tan(x); },
+    step: function (x) { return x >= 0 ? 1 : 0; } };
+  function compile(src, vars) {
+    if (typeof src !== 'string' || src.length > 300) throw new Error('bad expr');
+    var s = src.replace(/\*\*/g, '^').replace(/\s+/g, ''), i = 0;
+    function peek() { return s[i]; }
+    function eat(c) { if (s[i] === c) { i++; return true; } return false; }
+    function expr() { var a = term(); while (true) { if (eat('+')) { var b = term(), A = a; a = (function (A, b) { return function (e) { return A(e) + b(e); }; })(A, b); } else if (eat('-')) { var b2 = term(), A2 = a; a = (function (A, b) { return function (e) { return A(e) - b(e); }; })(A2, b2); } else return a; } }
+    function term() { var a = unary(); while (true) {
+      if (eat('*')) { a = mul(a, unary()); }
+      else if (eat('/')) { var b = unary(), A = a; a = function (e) { return A(e) / b(e); }; }
+      else if (i < s.length && /[0-9a-zA-Z_.(πθ]/.test(peek())) { a = mul(a, unary()); } // 隐式乘法：2x、x(1+x)
+      else return a; } }
+    function mul(A, b) { return function (e) { return A(e) * b(e); }; }
+    function unary() { if (eat('-')) { var a = unary(); return function (e) { return -a(e); }; } if (eat('+')) return unary(); return power(); }
+    function power() { var b = atom(); if (eat('^')) { var ex = unary(); return function (e) { return Math.pow(b(e), ex(e)); }; } return b; }
+    function atom() {
+      if (eat('(')) { var a = expr(); if (!eat(')')) throw new Error('paren'); return a; }
+      var m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i));
+      if (m) { i += m[0].length; var v = parseFloat(m[0]); return function () { return v; }; }
+      m = /^([a-zA-Z_][a-zA-Z_0-9]*|π|θ)/.exec(s.slice(i));
+      if (m) {
+        i += m[0].length; var id = m[0];
+        if (id === 'pi' || id === 'π') return function () { return Math.PI; };
+        if (id === 'e' && !(s[i] === '(')) return function () { return Math.E; };
+        if (vars.indexOf(id) >= 0) return function (e) { return e[id]; };
+        if (FUNCS[id]) { if (!eat('(')) throw new Error('call'); var arg = expr(); if (!eat(')')) throw new Error('paren'); var f = FUNCS[id]; return function (e) { return f(arg(e)); }; }
+        throw new Error('unknown ' + id);
+      }
+      throw new Error('syntax');
+    }
+    var out = expr(); if (i !== s.length) throw new Error('trailing');
+    return out;
+  }
+  function niceStep(span) { var r = span / 6, p = Math.pow(10, Math.floor(Math.log10(r))), n = r / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
+
+  function renderFigure(spec) {
+    var fig = document.createElement('figure'); fig.className = 'fig';
+    try { fig.setAttribute('data-spec', JSON.stringify(spec)); } catch (e) {}
+    if (!spec || typeof spec !== 'object') throw new Error('spec');
+    var W = Math.max(120, Math.min(num(spec.width, 480), 900)), H = Math.max(80, Math.min(num(spec.height, 300), 700));
+    var xr = pt(spec.xrange) || [0, 10], yr = pt(spec.yrange) || [0, 6];
+    if (xr[1] === xr[0]) xr[1] = xr[0] + 1; if (yr[1] === yr[0]) yr[1] = yr[0] + 1;
+    var pad = spec.axes ? 28 : 8;
+    function X(x) { return pad + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * pad); }
+    function Y(y) { return H - pad - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * pad); }
+    var id = 'fg' + (++FIGN);
+    var box = document.createElement('div'); box.className = 'fig-box'; box.style.maxWidth = W + 'px';
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
+    function el(name, attrs, parent) { var n = document.createElementNS(SVGNS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; }
+    var defs = el('defs', {});
+    var marks = {};
+    function arrowFor(col) {
+      if (!marks[col]) {
+        var mid = id + 'a' + Object.keys(marks).length;
+        var mk = el('marker', { id: mid, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse', markerUnits: 'strokeWidth' }, defs);
+        el('path', { d: 'M0,0 L10,5 L0,10 z', fill: col }, mk);
+        marks[col] = 'url(#' + mid + ')';
+      }
+      return marks[col];
+    }
+    var cp = el('clipPath', { id: id + 'c' }, defs); el('rect', { x: pad, y: pad, width: W - 2 * pad, height: H - 2 * pad }, cp);
+    var labels = [];
+    function label(at, text, anchor, col, size) {
+      if (!at || typeof text !== 'string' || !text) return;
+      labels.push({ x: (X(at[0])) / W * 100, y: Y(at[1]) / H * 100, text: text.slice(0, 200), anchor: anchor || 'c', color: col, size: size });
+    }
+    if (spec.grid || spec.axes) {
+      var sx = niceStep(xr[1] - xr[0]), sy = niceStep(yr[1] - yr[0]), g = el('g', { class: 'fig-axes' });
+      if (spec.grid) {
+        for (var gx = Math.ceil(xr[0] / sx) * sx; gx <= xr[1] + 1e-9; gx += sx) el('line', { x1: X(gx), x2: X(gx), y1: Y(yr[0]), y2: Y(yr[1]), class: 'fig-grid' }, g);
+        for (var gy = Math.ceil(yr[0] / sy) * sy; gy <= yr[1] + 1e-9; gy += sy) el('line', { y1: Y(gy), y2: Y(gy), x1: X(xr[0]), x2: X(xr[1]), class: 'fig-grid' }, g);
+      }
+      if (spec.axes) {
+        var ax = Math.min(Math.max(0, yr[0]), yr[1]), ay = Math.min(Math.max(0, xr[0]), xr[1]);
+        el('line', { x1: X(xr[0]), x2: X(xr[1]) + 6, y1: Y(ax), y2: Y(ax), 'marker-end': arrowFor('currentColor'), stroke: 'currentColor' }, g);
+        el('line', { x1: X(ay), x2: X(ay), y1: Y(yr[0]), y2: Y(yr[1]) - 6, 'marker-end': arrowFor('currentColor'), stroke: 'currentColor' }, g);
+        for (var tx = Math.ceil(xr[0] / sx) * sx; tx <= xr[1] + 1e-9; tx += sx) { if (Math.abs(tx) < 1e-9 || X(tx) > W - pad - 14) continue;
+          el('line', { x1: X(tx), x2: X(tx), y1: Y(ax) - 3, y2: Y(ax) + 3, stroke: 'currentColor' }, g);
+          var t1 = el('text', { x: X(tx), y: Y(ax) + 14, 'text-anchor': 'middle', class: 'fig-tick' }, g); t1.textContent = +tx.toFixed(6); }
+        for (var ty = Math.ceil(yr[0] / sy) * sy; ty <= yr[1] + 1e-9; ty += sy) { if (Math.abs(ty) < 1e-9 || Y(ty) < pad + 14) continue;
+          el('line', { y1: Y(ty), y2: Y(ty), x1: X(ay) - 3, x2: X(ay) + 3, stroke: 'currentColor' }, g);
+          var t2 = el('text', { x: X(ay) - 6, y: Y(ty) + 4, 'text-anchor': 'end', class: 'fig-tick' }, g); t2.textContent = +ty.toFixed(6); }
+        if (spec.xlabel) label([xr[1], ax], String(spec.xlabel), 'xl');
+        if (spec.ylabel) label([ay, yr[1]], String(spec.ylabel), 'yl');
+      }
+    }
+    var plot = el('g', { 'clip-path': 'url(#' + id + 'c)' }), over = el('g', {});
+    (Array.isArray(spec.items) ? spec.items : []).slice(0, 200).forEach(function (it) {
+      if (!it || typeof it !== 'object') return;
+      var col = color(it.color, 'currentColor'), sw = Math.max(0.5, Math.min(num(it.width, 2), 12));
+      var common = { stroke: col, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+      if (it.dash) common['stroke-dasharray'] = it.dash === 'dot' ? '1.5 4' : '6 4';
+      function curve(fx, fy, a, b) {
+        var n = 600, d = '', pen = false, prevY = null, span = yr[1] - yr[0];
+        for (var k = 0; k <= n; k++) {
+          var tt = a + (b - a) * k / n, xx, yy;
+          try { xx = fx(tt); yy = fy(tt); } catch (e) { xx = NaN; }
+          if (!isFinite(xx) || !isFinite(yy) || Math.abs(yy - yr[0]) > 50 * span) { pen = false; prevY = null; continue; }
+          if (prevY !== null && Math.abs(yy - prevY) > 2 * span) pen = false;
+          d += (pen ? 'L' : 'M') + X(xx).toFixed(2) + ',' + Y(yy).toFixed(2); pen = true; prevY = yy;
+        }
+        if (d) { var a2 = Object.assign({ d: d }, common); el('path', a2, plot); }
+      }
+      if (it.type === 'function') {
+        var f = compile(it.expr, ['x']), dm = pt(it.domain) || xr;
+        curve(function (x) { return x; }, function (x) { return f({ x: x }); }, dm[0], dm[1]);
+        if (it.label) { var lx = num(it.labelAt, dm[1] - (dm[1] - dm[0]) * 0.08); try { label([lx, f({ x: lx })], String(it.label), 'ne', col); } catch (e) {} }
+      } else if (it.type === 'param') {
+        var fx = compile(it.x, ['t']), fy = compile(it.y, ['t']), tr = pt(it.t) || [0, 2 * Math.PI];
+        curve(function (t) { return fx({ t: t }); }, function (t) { return fy({ t: t }); }, tr[0], tr[1]);
+      } else if (it.type === 'line' || it.type === 'arrow') {
+        var a = pt(it.from), b = pt(it.to); if (!a || !b) return;
+        var la = Object.assign({ x1: X(a[0]), y1: Y(a[1]), x2: X(b[0]), y2: Y(b[1]) }, common);
+        if (it.type === 'arrow' || it.arrow === true || it.arrow === 'end' || it.arrow === 'both') la['marker-end'] = arrowFor(col);
+        if (it.arrow === 'both' || it.arrow === 'start') la['marker-start'] = arrowFor(col);
+        el('line', la, over);
+        if (it.label) label([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], String(it.label), it.anchor || 'n', col);
+      } else if (it.type === 'polyline' || it.type === 'polygon') {
+        var ps = (Array.isArray(it.points) ? it.points : []).map(pt).filter(Boolean); if (ps.length < 2) return;
+        var pa = Object.assign({ points: ps.map(function (q) { return X(q[0]).toFixed(2) + ',' + Y(q[1]).toFixed(2); }).join(' ') }, common);
+        if (it.fill) { pa.fill = color(it.fill, 'none'); pa['fill-opacity'] = num(it.opacity, 0.2); }
+        el(it.type === 'polygon' || it.closed ? 'polygon' : 'polyline', pa, over);
+      } else if (it.type === 'rect') {
+        var r0 = pt(it.from), r1 = pt(it.to); if (!r0 || !r1) return;
+        var ra = Object.assign({ x: Math.min(X(r0[0]), X(r1[0])), y: Math.min(Y(r0[1]), Y(r1[1])), width: Math.abs(X(r1[0]) - X(r0[0])), height: Math.abs(Y(r1[1]) - Y(r0[1])), rx: 3 }, common);
+        if (it.fill) { ra.fill = color(it.fill, 'none'); ra['fill-opacity'] = num(it.opacity, 0.2); }
+        el('rect', ra, over);
+        if (it.label) label([(r0[0] + r1[0]) / 2, (r0[1] + r1[1]) / 2], String(it.label), 'c', col);
+      } else if (it.type === 'circle' || it.type === 'ellipse') {
+        var c = pt(it.center); if (!c) return;
+        var rx = Math.abs(X(c[0] + num(it.rx, num(it.r, 1))) - X(c[0])), ry = Math.abs(Y(c[1] + num(it.ry, num(it.r, 1))) - Y(c[1]));
+        var ca = Object.assign({ cx: X(c[0]), cy: Y(c[1]), rx: rx, ry: it.type === 'circle' && it.ry === undefined ? rx : ry }, common);
+        if (it.fill) { ca.fill = color(it.fill, 'none'); ca['fill-opacity'] = num(it.opacity, 0.2); }
+        el('ellipse', ca, over);
+        if (it.label) label(c, String(it.label), 'c', col);
+      } else if (it.type === 'point') {
+        var q = pt(it.at); if (!q) return; var px = X(q[0]), py = Y(q[1]), r = num(it.size, 4);
+        if (it.style === 'cross') { el('line', Object.assign({ x1: px - r, y1: py - r, x2: px + r, y2: py + r }, common), over); el('line', Object.assign({ x1: px - r, y1: py + r, x2: px + r, y2: py - r }, common), over); }
+        else if (it.style === 'otimes' || it.style === 'odot') { el('circle', Object.assign({ cx: px, cy: py, r: r + 2 }, common, { fill: 'var(--fig-bg, #fff)' }), over);
+          if (it.style === 'otimes') { var k2 = (r + 2) * 0.7; el('line', Object.assign({ x1: px - k2, y1: py - k2, x2: px + k2, y2: py + k2 }, common), over); el('line', Object.assign({ x1: px - k2, y1: py + k2, x2: px + k2, y2: py - k2 }, common), over); }
+          else el('circle', { cx: px, cy: py, r: 1.8, fill: col }, over); }
+        else if (it.style === 'open') el('circle', Object.assign({ cx: px, cy: py, r: r }, common, { fill: 'var(--fig-bg, #fff)' }), over);
+        else el('circle', { cx: px, cy: py, r: r, fill: col }, over);
+        if (it.label) label(q, String(it.label), it.anchor || 'ne', col);
+      } else if (it.type === 'label' || it.type === 'text') {
+        label(pt(it.at), String(it.text || ''), it.anchor || 'c', it.color ? col : null, it.size);
+      }
+    });
+    box.appendChild(svg);
+    labels.forEach(function (L) {
+      var d = document.createElement('div'); d.className = 'fig-label a-' + String(L.anchor).replace(/[^a-z]/g, '');
+      d.style.left = L.x + '%'; d.style.top = L.y + '%';
+      if (L.color && L.color !== 'currentColor') d.style.color = L.color;
+      if (L.size) d.style.fontSize = Math.max(9, Math.min(num(L.size, 13), 24)) + 'px';
+      d.textContent = L.text; box.appendChild(d);
+    });
+    fig.appendChild(box);
+    if (spec.caption) { var cap = document.createElement('figcaption'); cap.textContent = String(spec.caption).slice(0, 400); fig.appendChild(cap); }
+    return fig;
+  }
+  function figError(msg, raw) {
+    var d = document.createElement('div'); d.className = 'fig-err';
+    d.textContent = '（这张图画不出来：' + msg + '）'; d.title = raw.slice(0, 500); return d;
+  }
+  // 正文里的 <script type="application/json" data-figure>
+  function renderPageFigures(root) {
+    root.querySelectorAll('script[data-figure]').forEach(function (sc) {
+      var raw = sc.textContent, node;
+      try { node = renderFigure(JSON.parse(raw)); } catch (e) { node = figError(e.message, raw); }
+      sc.parentNode.replaceChild(node, sc);
+    });
+  }
+  // 回答文字里的 ```figure … ``` 代码块
+  function renderTextFigures(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walker.nextNode())) if (n.nodeValue.indexOf('```figure') >= 0) nodes.push(n);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, re = /```figure\s*\n([\s\S]*?)\n?```/g, m, last = 0, frag = document.createDocumentFragment(), hit = false;
+      while ((m = re.exec(text))) {
+        hit = true;
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var fnode; try { fnode = renderFigure(JSON.parse(m[1])); } catch (e) { fnode = figError(e.message, m[1]); }
+        frag.appendChild(fnode); last = m.index + m[0].length;
+      }
+      if (!hit) return;
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  renderPageFigures(doc);
   wrapMath(doc);
   typeset(doc);
 
@@ -587,7 +849,7 @@ $$a_\alpha = m_\alpha - n_\alpha\, \epsilon_1, \qquad \sum_\alpha m_\alpha = n\,
       ansEl.textContent = t.a + (t.truncated ? '\n\n（回答被截断了）' : '');
       if (t.applied) { var note = document.createElement('div'); note.className = 'mnote';
         note.textContent = '实际使用的模型：' + t.applied; ansEl.parentNode.appendChild(note); }
-      wrapMath(ansEl); linkify(ansEl); provChips(ansEl); typeset(ansEl);
+      renderTextFigures(ansEl); wrapMath(ansEl); linkify(ansEl); provChips(ansEl); typeset(ansEl);
       if (t.web && !ansEl.parentNode.querySelector('.webnote')) { var wn = document.createElement('div'); wn.className = 'webnote'; wn.textContent = '本轮已联网（Parallel Search）'; ansEl.parentNode.insertBefore(wn, ansEl); }
     }
     function buildMessages(web) {
@@ -599,6 +861,7 @@ $$a_\alpha = m_\alpha - n_\alpha\, \epsilon_1, \qquad \sum_\alpha m_\alpha = n\,
         '凡是你不能确定的内容（具体系数、符号约定、归一化、某篇论文的具体结论、年份和作者），必须明说“不确定”，并告诉用户去查哪本教科书或哪类文献来核对；不要编造文献、公式或数字。符号和约定有多种常见写法时，说明你采用哪一种。',
         '请用用户提问所用的语言回答；先给直接的结论，再给必要的推导。',
         '每条关键结论前加一个可信度标记：【公认】教科书或公认文献里的标准结论；【原文】只是用户笔记里的说法、你没有独立核实；【推断】你自己的推理；【待定】不确定或有争议。只用这四个标记，不要滥用【公认】。',
+        '需要示意图（例如膜构造、坐标几何、相图）或函数图像时，可以画图：单独写一个代码块，第一行是 ```figure，最后一行是 ```，中间是一个 JSON 对象（不要注释）。字段：width,height（像素，默认 480×300）；xrange,yrange（坐标范围，y 向上）；axes（true 画坐标轴和刻度）；grid；xlabel,ylabel；caption（图注）；items 数组。item 的 type 可以是：function {expr:"x^2-1", domain:[a,b], color, label}；param {x:"cos(t)", y:"sin(t)", t:[0,6.283]}；line 或 arrow {from:[x,y], to:[x,y], arrow:"end|both", dash:true|"dot", width, label}；polyline/polygon {points:[[x,y],...], fill, opacity}；rect {from:[x,y], to:[x,y], fill}；circle/ellipse {center:[x,y], r 或 rx,ry, fill}；point {at:[x,y], style:"dot|open|cross|otimes|odot", label, anchor}；label {at:[x,y], text, anchor:"c|n|s|e|w|ne|nw|se|sw"}。color 用 blue/red/green/orange/purple/teal/brown/gray/black 或 #rrggbb。表达式只能用 x 或 t、数字、pi、e、+ - * / ^、括号和 sin cos tan exp log sqrt abs tanh sinh cosh sech atan 等函数。标签和图注里可以写 $...$ 公式。膜构造图的惯例：横轴写方向（如 $x^6$），竖线画 NS5，横线段画 D3/D4，用 ⊗ 点或叉表示 D5/D6，用 label 标名字。图只是示意时在 caption 里写明“示意”。不需要图时不要画。',
         '第一次出现的符号要说明含义；每个独立成行的公式后面另起一行，以“读作：”开头用一句白话说明它在说什么。',
         '所有数学公式都用 LaTeX 写：行内用 $...$，独立成行用 $$...$$。下标、上标、希腊字母都写成 LaTeX（例如 a_\\alpha），不要用 Unicode 凑，也不要用 \\( \\) 或 \\[ \\]。',
         '不要使用 Markdown 标题、表格或加粗符号；需要列点时用 "- " 开头。',
